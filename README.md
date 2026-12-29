@@ -20,10 +20,11 @@ A Claude Code plugin that reviews code, finds missing tests and adds them. This 
 
 ## Try it on the included API
 
-The test writer has to edit files, and Claude Code protects files inside a loaded plugin's folder. So install the plugin, or work on a copy of `course-api/` outside this repo:
+Install the plugin (above), then from this repo:
 
-    cp -R course-api ~/course-api-try
-    cd ~/course-api-try && npm install
-    claude --plugin-dir /path/to/this/repo
+    cd course-api && npm install && cd ..
+    claude
 
-Then run `/quality-kit:quality-check`.
+Run `/quality-kit:quality-check course-api`.
+
+Do not use `claude --plugin-dir .` from this repo for this: it makes the whole repo the plugin's folder, and Claude Code then refuses the test writer's edits to `course-api/`.

@@ -15,6 +15,12 @@
 
 The review and the test audit run in parallel because both only read the code and neither needs the other's result. The writer runs after both: it needs the list of gaps from the audit, and the bugs from the review so that no test locks in wrong behaviour.
 
-## Testing
+## Testing against `course-api/`
 
-With `--plugin-dir` against a copy of `course-api/` outside the repo, the two read-only agents started together, the writer started after both returned, 13 tests were added and all 18 passed. The hook caught a lint error in one new test, which was then fixed. Against `course-api/` inside the plugin folder, the writer's edits were refused as a "sensitive file".
+The plugin was installed from its marketplace, then run from the repo root against this repo's own `course-api/`:
+
+    /quality-kit:quality-check course-api
+
+The two read-only agents started together and the writer started after both returned. The writer added 17 tests to `course-api/tests/`, and `npm test` passed all 22 (5 existing, 17 new). `npm run lint` was clean, and the lint hook ran after each test file edit. The new tests are committed. The run also reported bugs in the API, such as `PUT` accepting empty values; application code was not changed.
+
+**The earlier refusal:** with `claude --plugin-dir .`, the whole repo counts as the loaded plugin's folder, so Claude Code refused edits to `course-api/` as a "sensitive file". Running the installed copy fixes this, because the plugin then lives outside the repo.
