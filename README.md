@@ -27,4 +27,4 @@ Install the plugin (above), then from this repo:
 
 Run `/quality-kit:quality-check course-api`.
 
-Do not use `claude --plugin-dir .` from this repo for this: it makes the whole repo the plugin's folder, and Claude Code then refuses the test writer's edits to `course-api/`.
+Prefer this over `claude --plugin-dir .` from this repo: it makes the whole repo the plugin's folder, so Claude Code asks for approval before the test writer edits `course-api/`, and a headless run cannot answer.

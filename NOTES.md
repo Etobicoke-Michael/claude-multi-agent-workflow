@@ -23,4 +23,10 @@ The plugin was installed from its marketplace, then run from the repo root again
 
 The two read-only agents started together and the writer started after both returned. The writer added 17 tests to `course-api/tests/`, and `npm test` passed all 22 (5 existing, 17 new). `npm run lint` was clean, and the lint hook ran after each test file edit. The new tests are committed. The run also reported bugs in the API, such as `PUT` accepting empty values; application code was not changed.
 
-**The earlier refusal:** with `claude --plugin-dir .`, the whole repo counts as the loaded plugin's folder, so Claude Code refused edits to `course-api/` as a "sensitive file". Running the installed copy fixes this, because the plugin then lives outside the repo.
+## Local load with `claude --plugin-dir .`
+
+Also run from the repo root against `course-api/`, headless, with the tests temporarily reset to the original 5:
+
+    claude -p "/quality-kit:quality-check course-api" --plugin-dir . --permission-mode acceptEdits
+
+(Tool and MCP restriction flags omitted here.) The plugin loaded from the repo root, the two read-only agents started together, the writer started after both returned, and `npm test` ran (5 passed). The writer's three edits to `course-api/tests/` were not applied: Claude Code asked for permission because it treats files inside a loaded plugin's folder as sensitive, and a headless run has nobody to answer. So the local load is verified up to writing tests, which it could not complete headless. I did not turn the protection off. An interactive session would show the approval prompt; I have not tested that. The 17 tests in this repo come from the installed-plugin run above.
